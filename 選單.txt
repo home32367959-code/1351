@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>酷炫流體發光選單</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: #0d1117;
+            overflow: hidden;
+        }
+
+        /* 背景流體裝飾 */
+        body::before, body::after {
+            content: '';
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            filter: blur(150px);
+            z-index: 0;
+        }
+        body::before {
+            background: #ff007f;
+            top: 10%;
+            left: 20%;
+        }
+        body::after {
+            background: #00f2fe;
+            bottom: 10%;
+            right: 20%;
+        }
+
+        /* 選單外殼 */
+        .nav-menu {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 24px;
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 25px 45px rgba(0,0,0,0.2);
+            z-index: 1;
+        }
+
+        /* 選單項目 */
+        .menu-item {
+            position: relative;
+            list-style: none;
+            width: 280px;
+        }
+
+        .menu-item a {
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            padding: 15px 25px;
+            text-decoration: none;
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 1.1rem;
+            font-weight: 500;
+            border-radius: 14px;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        /* 懸停時的發光邊框與微 3D 位移 */
+        .menu-item a:hover {
+            color: #fff;
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateX(10px) translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        /* 左側霓虹指示條 */
+        .menu-item a::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 4px;
+            height: 0;
+            border-radius: 0 4px 4px 0;
+            transition: 0.3s ease;
+        }
+
+        /* 為不同項目設定專屬霓虹色 */
+        .menu-item.home a:hover::before { background: #00f2fe; height: 60%; box-shadow: 0 0 15px #00f2fe; }
+        .menu-item.profile a:hover::before { background: #ff007f; height: 60%; box-shadow: 0 0 15px #ff007f; }
+        .menu-item.analytics a:hover::before { background: #4facfe; height: 60%; box-shadow: 0 0 15px #4facfe; }
+        .menu-item.settings a:hover::before { background: #00ff87; height: 60%; box-shadow: 0 0 15px #00ff87; }
+
+        /* 圖標文字樣式縮放 */
+        .menu-item a span.icon {
+            font-size: 1.4rem;
+            transition: transform 0.3s ease;
+        }
+        .menu-item a:hover span.icon {
+            transform: scale(1.2) rotate(-5deg);
+        }
+    </style>
+</head>
+<body>
+
+    <ul class="nav-menu">
+	<li class="menu-item home">
+            <a href="#">
+                <span class="icon">🔮</span>
+                <span class="title">歐陽呈光的選單</span>
+            </a>
+        <li class="menu-item home">
+            <a href="#">
+                <span class="icon">🔮</span>
+                <span class="title">控制台 首頁</span>
+            </a>
+        </li>
+        <li class="menu-item profile">
+            <a href="#">
+                <span class="icon">👤</span>
+                <span class="title">個人檔案</span>
+            </a>
+        </li>
+        <li class="menu-item analytics">
+            <a href="#">
+                <span class="icon">📊</span>
+                <span class="title">數據分析</span>
+            </a>
+        </li>
+        <li class="menu-item settings">
+            <a href="#">
+                <span class="icon">⚙️</span>
+                <span class="title">系統設定</span>
+            </a>
+        </li>
+    </ul>
+
+</body>
+</html>
